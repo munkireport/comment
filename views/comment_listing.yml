@@ -1,0 +1,17 @@
+i18n_title: client.comment
+table:
+    -
+        column: machine.computer_name
+        i18n_header: listing.computername
+        formatter: clientDetail
+        tab_link: comments
+    -
+        column: reportdata.serial_number
+        i18n_header: serial
+    -
+        column: reportdata.long_username
+        i18n_header: username
+    -
+        column: comment.text
+        i18n_header: comment
+  
