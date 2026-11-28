@@ -38,7 +38,9 @@ class Comment_controller extends Module_controller
                         'timestamp' => time(),
                     ]
                 );
+                // Return Parsedown (safeMode) HTML so the UI never paints client marked output
                 $out['status'] = 'saved';
+                $out['html'] = $html;
             } else {
                 $out['status'] = 'error';
                 $out['msg'] = 'Not authorized for this serial';
@@ -58,6 +60,12 @@ class Comment_controller extends Module_controller
      **/
     public function retrieve($serial_number = '', $section = '')
     {
+        // Defense in depth: Module.php also gates `retrieve`, but keep ACL here
+        // if this method is ever called outside the module loader.
+        if ($serial_number !== '') {
+            require_authorized_serial($serial_number);
+        }
+
         $out = [];
         $where[] = ['comment.serial_number', $serial_number];
         if($section){
