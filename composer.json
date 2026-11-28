@@ -2,7 +2,6 @@
     "name": "munkireport/comment",
     "description": "Module for munkireport.",
     "license": "MIT",
-    "version": "4.2.0-RC1",
     "require": {
         "erusev/parsedown": "^1.7"
     }
