@@ -60,12 +60,6 @@ class Comment_controller extends Module_controller
      **/
     public function retrieve($serial_number = '', $section = '')
     {
-        // Defense in depth: Module.php also gates `retrieve`, but keep ACL here
-        // if this method is ever called outside the module loader.
-        if ($serial_number !== '') {
-            require_authorized_serial($serial_number);
-        }
-
         $out = [];
         $where[] = ['comment.serial_number', $serial_number];
         if($section){
