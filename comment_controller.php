@@ -38,7 +38,9 @@ class Comment_controller extends Module_controller
                         'timestamp' => time(),
                     ]
                 );
+                // Return Parsedown (safeMode) HTML so the UI never paints client marked output
                 $out['status'] = 'saved';
+                $out['html'] = $html;
             } else {
                 $out['status'] = 'error';
                 $out['msg'] = 'Not authorized for this serial';
